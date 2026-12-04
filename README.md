@@ -62,7 +62,7 @@ A production-grade **Agentic Retrieval-Augmented Generation** application built 
 ### 1. Clone & Configure
 
 ```bash
-git clone <repo>
+git clone https://github.com/Rajagopalhertzian/agentic-rag-project.git
 cd agentic-rag-project
 
 # Copy environment template
