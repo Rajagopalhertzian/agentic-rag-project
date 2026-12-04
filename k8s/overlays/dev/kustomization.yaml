@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: agentic-rag-dev
+
+resources:
+  - ../../base
+
+namePrefix: dev-
+
+commonLabels:
+  environment: dev
+
+patchesStrategicMerge:
+  - deployment-patch.yaml
+
+configMapGenerator:
+  - name: agentic-rag-config
+    behavior: merge
+    literals:
+      - LOG_LEVEL=DEBUG
+      - RETRIEVAL_TOP_K=5
+      - MAX_REFLECTION_ITERATIONS=2
+      - API_WORKERS=1
+
+replicas:
+  - name: agentic-rag-api
+    count: 1

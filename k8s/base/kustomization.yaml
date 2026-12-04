@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: agentic-rag
+
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - configmap.yaml
+  - secret.yaml
+  - pvc.yaml
+  - deployment.yaml
+
+commonLabels:
+  app: agentic-rag-api
+  managed-by: kustomize
+
+images:
+  - name: agentic-rag
+    newTag: latest
+
+configMapGenerator:
+  - name: agentic-rag-config
+    behavior: merge
+    literals:
+      - LOG_LEVEL=INFO
+
+secretGenerator:
+  - name: agentic-rag-secrets
+    behavior: merge
+    literals: []
+
+patchesStrategicMerge: []
+
+vars: []

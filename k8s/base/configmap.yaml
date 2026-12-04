@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentic-rag-config
+  namespace: agentic-rag
+  labels:
+    app: agentic-rag-api
+data:
+  # Vector Store
+  VECTOR_STORE_TYPE: "qdrant"
+  QDRANT_URL: "http://qdrant:6333"
+  CHROMA_HOST: "chroma"
+  CHROMA_PORT: "8000"
+
+  # Embeddings
+  EMBEDDING_PROVIDER: "sentence-transformers"
+  EMBEDDING_MODEL: "BAAI/bge-m3"
+
+  # LLM Models
+  ROUTER_MODEL: "claude-3-5-sonnet-20241022"
+  PLANNER_MODEL: "claude-3-5-sonnet-20241022"
+  CRITIC_MODEL: "claude-3-5-sonnet-20241022"
+  GENERATOR_MODEL: "claude-3-5-sonnet-20241022"
+  TOOL_MODEL: "gpt-4o-2024-08-06"
+  LOCAL_LLM_MODEL: "llama3.1:8b"
+
+  # Retrieval
+  RETRIEVAL_DEFAULT_MODE: "hybrid"
+  HYBRID_ALPHA: "0.5"
+  BM25_K1: "1.2"
+  BM25_B: "0.75"
+  RRF_K: "60"
+  RETRIEVAL_TOP_K: "10"
+  RETRIEVAL_SCORE_THRESHOLD: "0.0"
+
+  # Reflection
+  MAX_REFLECTION_ITERATIONS: "3"
+  REFLECTION_CONFIDENCE_THRESHOLD: "0.85"
+
+  # Router
+  ROUTER_CONFIDENCE_THRESHOLD: "0.7"
+  DEFAULT_ROUTING_STRATEGY: "hybrid"
+
+  # Planner
+  MAX_SUB_QUERIES: "5"
+  PLANNER_TEMPERATURE: "0.3"
+
+  # Grader
+  GRADER_RELEVANCE_THRESHOLD: "0.6"
+  GRADER_MODEL: "claude-3-5-sonnet-20241022"
+
+  # Memory
+  CONVERSATION_MAX_TURNS: "20"
+  SUMMARIZATION_MODEL: "claude-3-haiku-20240307"
+  SUMMARY_TRIGGER_TURNS: "10"
+
+  # Tools
+  TOOL_TIMEOUT_SECONDS: "30"
+  WEB_SEARCH_ENABLED: "true"
+  WEB_SEARCH_ENGINE: "serper"
+  WEB_SEARCH_MAX_RESULTS: "10"
+
+  # API
+  API_HOST: "0.0.0.0"
+  API_PORT: "8000"
+  API_WORKERS: "4"
+
+  # Database
+  DATABASE_URL: "postgresql+asyncpg://postgres:postgres@postgres:5432/agentic_rag"
+
+  # Observability
+  PROMETHEUS_PORT: "9090"
+  GRAFANA_PORT: "3000"
+  LOG_LEVEL: "INFO"
+
+  # Evaluation
+  RAGAS_EVALUATION_BATCH_SIZE: "10"
